@@ -354,8 +354,8 @@ async function logoCells(logo) {
   const file = path.join(DIR, logo.file);
   if (!existsSync(file)) return [];
   const meta = await sharp(file).metadata();
-  const cols = logo.cols ?? 10;
-  const rows = Math.round((cols * meta.height) / meta.width);
+  const cols = logo.rows ? Math.round((logo.rows * meta.width) / meta.height) : (logo.cols ?? 10);
+  const rows = logo.rows ?? Math.round((cols * meta.height) / meta.width);
   const M = 6;
   const px = await sharp(file).ensureAlpha().resize(cols * M, rows * M, { fit: 'fill' }).raw().toBuffer();
   const W = cols * M, cells = [];
@@ -384,7 +384,11 @@ async function header() {
   card.frame();
   // face
   const N = 40, cell = 9, fx = 40, fy = 30;
-  const lv = (await faceLevels(N)) ?? Array.from({ length: N * N }, (_, i) => Math.floor(rng('face' + i)() * 4));
+  // "portrait": "logo" shows only the logo, filling the grid; otherwise the photo, with the logo in a corner
+  const logoOnly = cfg.portrait === 'logo';
+  const lv = logoOnly
+    ? Array(N * N).fill(0)
+    : ((await faceLevels(N)) ?? Array.from({ length: N * N }, (_, i) => Math.floor(rng('face' + i)() * 4)));
   const R = rng(cfg.username + 'face');
   for (let y = 0; y < N; y++)
     for (let x = 0; x < N; x++) {
@@ -394,11 +398,16 @@ async function header() {
     }
   // logo, drawn in squares in a corner of the portrait
   if (cfg.logo?.file) {
-    const { col = 29, row = 1 } = cfg.logo;
-    for (const { x, y, fill } of await logoCells(cfg.logo)) {
+    const logo = logoOnly ? { ...cfg.logo, rows: N - 2 } : cfg.logo;
+    const cells = await logoCells(logo);
+    const w = Math.max(...cells.map((c) => c.x)) + 1, h = Math.max(...cells.map((c) => c.y)) + 1;
+    const col = logoOnly ? Math.floor((N - w) / 2) : (cfg.logo.col ?? 29);
+    const row = logoOnly ? Math.floor((N - h) / 2) : (cfg.logo.row ?? 1);
+    for (const { x, y, fill } of cells) {
+      const d = logoOnly ? 0.3 + (Math.hypot(col + x - N / 2, row + y - N / 2) / (N * 0.72)) * 2.1 : 2.5 + (x + y) * 0.05;
       card.rect(fx + (col + x) * cell, fy + (row + y) * cell, cell - 1.5, cell - 1.5, '', {
         rx: 1.6,
-        anim: card.anim('pop', 2.5 + (x + y) * 0.05, 0.35),
+        anim: card.anim('pop', d, 0.35),
         attrs: `fill="${fill}"`,
       });
     }

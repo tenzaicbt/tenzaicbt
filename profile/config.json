@@ -13,6 +13,7 @@
     "silhouette": { "x": 0.5, "y": 0.42, "rx": 0.33, "ry": 0.42, "neck": 0.74, "neckWidth": 0.13, "shoulderSlope": 1.3 }
   },
 
+  "portrait": "logo",
   "logo": { "file": "lordefx-logo.png", "cols": 10, "col": 29, "row": 1 },
 
   "about": [
