@@ -199,8 +199,8 @@ class Card {
 }
 
 const LANG_COLORS = {
-  light: ['#E1141A', '#9A0B10', '#F08A80', '#7A5E5A', '#F7C6BF', '#D9C2BC'],
-  dark: ['#E1141A', '#FF5A5E', '#9A1218', '#A98F8B', '#5A0D12', '#4A3436'],
+  light: ['#F26522', '#903000', '#F7955A', '#7A665A', '#FBCBAA', '#C0C0C0'],
+  dark: ['#F26522', '#FF8A47', '#A8400C', '#AA968A', '#5C2508', '#909090'],
 };
 if (cfg.colors?.languages) Object.assign(LANG_COLORS, cfg.colors.languages);
 
