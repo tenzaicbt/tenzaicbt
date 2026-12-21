@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark-abf283b3.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light-e277c398.svg"><img alt="GitHub stats: 60 commits, 1 PRs, 3 issues, 47 stars, 14 repos" src="profile/cards/stats-dark-abf283b3.svg" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark-c367b608.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light-9d28ded1.svg"><img alt="Languages: Python 84%, PHP 4%, C# 4%, JavaScript 4%, HTML 3%, Other 1%" src="profile/cards/languages-dark-c367b608.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark-b2b28f79.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light-bf99a814.svg"><img alt="GitHub stats: 66 commits, 0 PRs, 0 issues, 47 stars, 14 repos" src="profile/cards/stats-dark-b2b28f79.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark-38fecf91.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light-1bf2c24b.svg"><img alt="Languages: Python 84%, PHP 4%, JavaScript 4%, C# 4%, HTML 3%, Other 1%" src="profile/cards/languages-dark-38fecf91.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark-4cb32f24.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light-ed1f0cdb.svg"><img alt="62 contributions in the last year. Current streak 0 days, longest streak 2 days." src="profile/cards/streak-dark-4cb32f24.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark-c56407e5.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light-19d6bcf4.svg"><img alt="68 contributions in the last year. Current streak 1 days, longest streak 2 days." src="profile/cards/streak-dark-c56407e5.svg" width="100%"></picture>
 </p>
 
 <p align="center">
