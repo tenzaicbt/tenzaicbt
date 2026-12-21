@@ -277,62 +277,76 @@ function pixelText(str) {
 /* -------------------------------------------------------------- face grid */
 
 async function faceLevels(N = 40) {
-  const file = path.join(DIR, cfg.avatar?.file ?? 'avatar.jpg');
+  const av = cfg.avatar ?? {};
+  const file = path.join(DIR, av.file ?? 'avatar.jpg');
   if (!existsSync(file)) return null;
   const base = await sharp(file).rotate().toBuffer();
   const meta = await sharp(base).metadata();
-  const c = { x: 0, y: 0, size: 1, ...(cfg.avatar?.crop ?? {}) };
+  const c = { x: 0, y: 0, size: 1, ...(av.crop ?? {}) };
   const side = Math.round(Math.min(meta.width, meta.height) * c.size);
   const left = clamp(Math.round(meta.width * c.x), 0, meta.width - side);
   const top = clamp(Math.round(meta.height * c.y), 0, meta.height - side);
-  const px = await sharp(base)
-    .extract({ left, top, width: side, height: side })
-    .resize(N, N, { kernel: 'lanczos3' })
-    .removeAlpha()
-    .raw()
-    .toBuffer();
-  const L = Array.from({ length: N * N }, (_, i) => (0.2126 * px[i * 3] + 0.7152 * px[i * 3 + 1] + 0.0722 * px[i * 3 + 2]) / 255);
-  const S = Array.from({ length: N * N }, (_, i) => {
-    const c = [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]];
-    const mx = Math.max(...c);
-    return mx ? (mx - Math.min(...c)) / mx : 0;
-  });
+  // Work at 4x the grid size, so the edge of the head is decided on fine detail.
+  const M = 4, H = N * M;
+  const px = await sharp(base).extract({ left, top, width: side, height: side }).resize(H, H, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer();
+  const L = new Float32Array(H * H), S = new Float32Array(H * H);
+  for (let i = 0; i < H * H; i++) {
+    const r = px[i * 3], g = px[i * 3 + 1], b = px[i * 3 + 2];
+    L[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    const mx = Math.max(r, g, b);
+    S[i] = mx ? (mx - Math.min(r, g, b)) / mx : 0;
+  }
   // The plain background: light, colourless pixels connected to the edge of the photo (skin is never colourless).
-  const minL = cfg.avatar?.backgroundThreshold ?? 0.45;
-  const maxS = cfg.avatar?.backgroundMaxSaturation ?? 0.12;
+  const minL = av.backgroundThreshold ?? 0.45;
+  const maxS = av.backgroundMaxSaturation ?? 0.13;
   const isBg = (p) => L[p] >= minL && S[p] <= maxS;
-  const bg = new Uint8Array(N * N);
+  const bgH = new Uint8Array(H * H);
   const queue = [];
-  for (let i = 0; i < N; i++) for (const p of [i, (N - 1) * N + i, i * N, i * N + N - 1]) if (isBg(p) && !bg[p]) (bg[p] = 1), queue.push(p);
+  for (let i = 0; i < H; i++) for (const p of [i, (H - 1) * H + i, i * H, i * H + H - 1]) if (isBg(p) && !bgH[p]) (bgH[p] = 1), queue.push(p);
   while (queue.length) {
     const p = queue.pop();
-    const x = p % N, y = (p / N) | 0;
+    const x = p % H, y = (p / H) | 0;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, ny = y + dy;
-      if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
-      const q = ny * N + nx;
-      if (!bg[q] && isBg(q)) (bg[q] = 1), queue.push(q);
+      if (nx < 0 || ny < 0 || nx >= H || ny >= H) continue;
+      const q = ny * H + nx;
+      if (!bgH[q] && isBg(q)) (bgH[q] = 1), queue.push(q);
     }
   }
-  // optional oval around the head and shoulders hides busy things at the corners of the photo
-  const oval = cfg.avatar?.oval ?? { x: 0.5, y: 0.55, rx: 0.5, ry: 0.62 };
-  if (oval)
-    for (let p = 0; p < N * N; p++) {
-      const x = (p % N + 0.5) / N, y = (((p / N) | 0) + 0.5) / N;
-      if (((x - oval.x) / oval.rx) ** 2 + ((y - oval.y) / oval.ry) ** 2 > 1) bg[p] = 1;
+  // Head-and-shoulders silhouette: an oval head on a neck that widens into shoulders.
+  // Everything outside it is background, which hides busy things behind the person.
+  const sil = av.silhouette === false ? null : { x: 0.5, y: 0.42, rx: 0.33, ry: 0.42, neck: 0.74, neckWidth: 0.13, shoulderSlope: 1.3, ...(av.silhouette ?? {}) };
+  const inside = (fx, fy) =>
+    !sil ||
+    ((fx - sil.x) / sil.rx) ** 2 + ((fy - sil.y) / sil.ry) ** 2 <= 1 ||
+    (fy >= sil.neck && Math.abs(fx - sil.x) <= sil.neckWidth + (fy - sil.neck) * sil.shoulderSlope);
+  // Each square: background if most of its pixels are, otherwise the mean brightness of its person pixels.
+  const val = new Float32Array(N * N), bg = new Uint8Array(N * N);
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      let n = 0, sum = 0;
+      for (let j = 0; j < M; j++)
+        for (let i = 0; i < M; i++) {
+          const p = (y * M + j) * H + x * M + i;
+          if (!bgH[p]) n++, (sum += L[p]);
+        }
+      const k = y * N + x;
+      if (n < M * M * 0.5 || !inside((x + 0.5) / N, (y + 0.5) / N)) bg[k] = 1;
+      else val[k] = sum / n;
     }
-  // tidy lone specks left in the background
-  for (let p = 0; p < N * N; p++) {
-    if (bg[p]) continue;
-    const x = p % N, y = (p / N) | 0;
-    const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => bg[(y + dy) * N + x + dx] && x + dx >= 0 && x + dx < N).length;
-    if (n >= 3) bg[p] = 1;
-  }
-  const fg = L.filter((_, i) => !bg[i]).sort((a, b) => a - b);
-  const lo = fg[Math.floor(fg.length * 0.03)] ?? 0;
-  const hi = fg[Math.floor(fg.length * 0.97)] ?? 1;
+  // Spread the shades evenly over the person (histogram equalisation), so hair, eyes, skin and beard all separate.
+  const fg = [...val].filter((_, i) => !bg[i]).sort((a, b) => a - b);
+  const rank = (v) => {
+    let lo = 0, hi = fg.length;
+    while (lo < hi) {
+      const m = (lo + hi) >> 1;
+      if (fg[m] < v) lo = m + 1;
+      else hi = m;
+    }
+    return lo / (fg.length || 1);
+  };
   // 1 = lightest .. 7 = darkest
-  return L.map((v, i) => (bg[i] ? 0 : 1 + Math.min(6, Math.floor((1 - clamp((v - lo) / (hi - lo || 1), 0, 1)) * 7))));
+  return [...val].map((v, i) => (bg[i] ? 0 : 1 + Math.min(6, Math.floor((1 - rank(v)) * 7))));
 }
 
 /* ------------------------------------------------------------------- cards */

@@ -7,9 +7,10 @@
 
   "avatar": {
     "file": "avatar.jpg",
-    "crop": { "x": 0.25, "y": 0.17, "size": 0.53 },
+    "crop": { "x": 0.17, "y": 0.12, "size": 0.68 },
     "backgroundThreshold": 0.45,
-    "backgroundMaxSaturation": 0.12
+    "backgroundMaxSaturation": 0.13,
+    "silhouette": { "x": 0.5, "y": 0.42, "rx": 0.33, "ry": 0.42, "neck": 0.74, "neckWidth": 0.13, "shoulderSlope": 1.3 }
   },
 
   "about": [
