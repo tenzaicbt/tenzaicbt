@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats: 60 commits, 1 PRs, 3 issues, 47 stars, 14 repos" src="profile/cards/stats-dark.svg" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Languages: Python 84%, PHP 4%, C# 4%, JavaScript 4%, HTML 3%, Other 1%" src="profile/cards/languages-dark.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats: 63 commits, 0 PRs, 0 issues, 47 stars, 14 repos" src="profile/cards/stats-dark.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Languages: Python 84%, PHP 4%, JavaScript 4%, C# 4%, HTML 3%, Other 1%" src="profile/cards/languages-dark.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="62 contributions in the last year. Current streak 0 days, longest streak 2 days." src="profile/cards/streak-dark.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="65 contributions in the last year. Current streak 1 days, longest streak 2 days." src="profile/cards/streak-dark.svg" width="100%"></picture>
 </p>
 
 <p align="center">
