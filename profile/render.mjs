@@ -349,6 +349,31 @@ async function faceLevels(N = 40) {
   return [...val].map((v, i) => (bg[i] ? 0 : 1 + Math.min(6, Math.floor((1 - rank(v)) * 7))));
 }
 
+// A logo redrawn as squares in its own colours: [{x, y, fill}] in grid cells.
+async function logoCells(logo) {
+  const file = path.join(DIR, logo.file);
+  if (!existsSync(file)) return [];
+  const meta = await sharp(file).metadata();
+  const cols = logo.cols ?? 10;
+  const rows = Math.round((cols * meta.height) / meta.width);
+  const M = 6;
+  const px = await sharp(file).ensureAlpha().resize(cols * M, rows * M, { fit: 'fill' }).raw().toBuffer();
+  const W = cols * M, cells = [];
+  for (let y = 0; y < rows; y++)
+    for (let x = 0; x < cols; x++) {
+      let a = 0, r = 0, g = 0, b = 0;
+      for (let j = 0; j < M; j++)
+        for (let i = 0; i < M; i++) {
+          const p = ((y * M + j) * W + x * M + i) * 4;
+          const al = px[p + 3] / 255;
+          a += al, (r += px[p] * al), (g += px[p + 1] * al), (b += px[p + 2] * al);
+        }
+      if (a / (M * M) < (logo.coverage ?? 0.4)) continue;
+      cells.push({ x, y, fill: rgbToHex([r / a, g / a, b / a]) });
+    }
+  return cells;
+}
+
 /* ------------------------------------------------------------------- cards */
 
 const cards = [];
@@ -367,6 +392,17 @@ async function header() {
       const d = Math.hypot(x - N / 2, y - N / 2.4) / (N * 0.72);
       card.rect(fx + x * cell, fy + y * cell, cell - 1.5, cell - 1.5, l ? `f${l}` : 'q0', { rx: 1.6, anim: card.anim('pop', 0.15 + d * 2.1 + R() * 0.18, 0.35) });
     }
+  // logo, drawn in squares in a corner of the portrait
+  if (cfg.logo?.file) {
+    const { col = 29, row = 1 } = cfg.logo;
+    for (const { x, y, fill } of await logoCells(cfg.logo)) {
+      card.rect(fx + (col + x) * cell, fy + (row + y) * cell, cell - 1.5, cell - 1.5, '', {
+        rx: 1.6,
+        anim: card.anim('pop', 2.5 + (x + y) * 0.05, 0.35),
+        attrs: `fill="${fill}"`,
+      });
+    }
+  }
   // name grid
   const left = 440, width = 800;
   const name = pixelText(cfg.name.slice(0, 8));
