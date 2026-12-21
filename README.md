@@ -1,7 +1,7 @@
 <!-- Made by profile/render.mjs. Edit profile/config.json instead of this file: it is rewritten on every build. -->
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark-e0fbd96e.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light-57569588.svg"><img alt="Yohan Koshala: Network &amp; cybersecurity engineer who builds full stack web apps, Colombo, Sri Lanka" src="profile/cards/header-dark-e0fbd96e.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark-114eb484.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light-a45a82d1.svg"><img alt="Yohan Koshala: BSc (Hons) Network System Engineering, Colombo, Sri Lanka" src="profile/cards/header-dark-114eb484.svg" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark-4416365f.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light-a07a0b27.svg"><img alt="GitHub stats: 65 commits, 0 PRs, 0 issues, 47 stars, 14 repos" src="profile/cards/stats-dark-4416365f.svg" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark-38fecf91.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light-1bf2c24b.svg"><img alt="Languages: Python 84%, PHP 4%, JavaScript 4%, C# 4%, HTML 3%, Other 1%" src="profile/cards/languages-dark-38fecf91.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark-abf283b3.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light-e277c398.svg"><img alt="GitHub stats: 60 commits, 1 PRs, 3 issues, 47 stars, 14 repos" src="profile/cards/stats-dark-abf283b3.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark-c367b608.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light-9d28ded1.svg"><img alt="Languages: Python 84%, PHP 4%, C# 4%, JavaScript 4%, HTML 3%, Other 1%" src="profile/cards/languages-dark-c367b608.svg" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark-6c059073.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light-0708ff6d.svg"><img alt="67 contributions in the last year. Current streak 1 days, longest streak 2 days." src="profile/cards/streak-dark-6c059073.svg" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark-4cb32f24.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light-ed1f0cdb.svg"><img alt="62 contributions in the last year. Current streak 0 days, longest streak 2 days." src="profile/cards/streak-dark-4cb32f24.svg" width="100%"></picture>
 </p>
 
 <p align="center">
