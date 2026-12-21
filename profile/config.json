@@ -1,0 +1,89 @@
+{
+  "username": "tenzaicbt",
+  "name": "YOHAN",
+  "fullName": "Yohan Koshala",
+  "role": "Network & cybersecurity engineer who builds full stack web apps",
+  "location": "Colombo, Sri Lanka",
+
+  "avatar": {
+    "file": "avatar.jpg",
+    "crop": { "x": 0.25, "y": 0.17, "size": 0.53 },
+    "backgroundThreshold": 0.45,
+    "backgroundMaxSaturation": 0.12
+  },
+
+  "about": [
+    { "message": "building SentinelDesk: endpoint monitoring for Windows fleets", "when": "today" },
+    { "message": "learning firewall management & network security at NWSDB", "when": "this week" },
+    { "message": "shipped ishanceylontours: a brand site for a Sri Lankan tour guide", "when": "last month" },
+    { "message": "initial commit: started building in public", "when": "2024" }
+  ],
+
+  "stack": [
+    { "name": "C#", "abbr": "C#" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Laravel", "icon": "laravel" },
+    { "name": "Lua", "icon": "lua" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Kali Linux", "icon": "kalilinux" },
+    { "name": "Wireshark", "icon": "wireshark" },
+    { "name": "Figma", "icon": "figma" },
+    { "name": "After Effects", "abbr": "Ae" }
+  ],
+
+  "projects": [
+    {
+      "name": "SentinelDesk",
+      "url": "https://github.com/tenzaicbt/SentinelDesk",
+      "description": "Endpoint monitoring for Windows fleets: a tray agent on every PC and a real-time web console.",
+      "language": "C#",
+      "tags": ["security", "monitoring", "windows"]
+    },
+    {
+      "name": "ishanceylontours",
+      "url": "https://github.com/tenzaicbt/ishanceylontours",
+      "description": "Brand website for a licensed Sri Lankan national tour guide, with private tours across the island.",
+      "language": "TypeScript",
+      "tags": ["web", "tourism"]
+    },
+    {
+      "name": "TenderPortal",
+      "url": "https://github.com/tenzaicbt/TenderPortal",
+      "description": "A portal for publishing tenders and managing bids from suppliers.",
+      "language": "C#",
+      "tags": ["portal", "dotnet"]
+    },
+    {
+      "name": "lordefx-bot",
+      "url": "https://github.com/tenzaicbt/lordefx-bot",
+      "description": "A Discord bot for the LordeFX community.",
+      "language": "JavaScript",
+      "tags": ["discord", "bot", "node"]
+    }
+  ],
+
+  "links": [
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/tenzaicbt" },
+    { "label": "LinkedIn", "abbr": "in", "url": "https://www.linkedin.com/in/yohankoshala" },
+    { "label": "Discord", "icon": "discord", "url": "https://discord.com/users/572448715663474699" },
+    { "label": "Website", "abbr": "www", "url": "https://lordefx.com" }
+  ],
+
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

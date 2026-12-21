@@ -1,81 +1,48 @@
-<div>
-🔴🟡🟢
-
-<br>
+<!-- Made by profile/render.mjs. Edit profile/config.json instead of this file: it is rewritten on every build. -->
 
 <p align="center">
-  <img src="https://github.com/thompsonemerson/thompsonemerson/raw/master/cover-thompson.png" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Yohan Koshala: Network &amp; cybersecurity engineer who builds full stack web apps, Colombo, Sri Lanka" src="profile/cards/header-dark.svg" width="100%"></picture>
 </p>
-
-```
-class Bio  {
-  name     = 'Yohan Koshala Hetti Archchi';
-  title    = 'Network Technology and Cyber Security Engineer';
-  location = 'Sri Lanka, WP';
-}
-```
-
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif">
-
-![C](https://img.shields.io/badge/-C-05122A?style=flat&logo=C&logoColor=A8B9CC)&nbsp;
-![C++](https://img.shields.io/badge/-C++-05122A?style=flat&logo=C%2B%2B&logoColor=00599C)&nbsp;
-![PHP](https://img.shields.io/badge/-PHP-05122A?style=flat&logo=php&logoColor=777BB4)&nbsp;
-![MySQL](https://img.shields.io/badge/-MySQL-05122A?style=flat&logo=mysql&logoColor=4479A1)&nbsp;
-![HTML](https://img.shields.io/badge/-HTML-05122A?style=flat&logo=HTML5)&nbsp;
-![CSS](https://img.shields.io/badge/-CSS-05122A?style=flat&logo=CSS3&logoColor=1572B6)&nbsp;
-![Git](https://img.shields.io/badge/-Git-05122A?style=flat&logo=git)&nbsp;
-![GitHub](https://img.shields.io/badge/-GitHub-05122A?style=flat&logo=github)&nbsp;
-![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-05122A?style=flat&logo=visual-studio-code&logoColor=007ACC)&nbsp;
-![Lua](https://img.shields.io/badge/-Lua-05122A?style=flat&logo=lua&logoColor=2C2D72)&nbsp;
-![Figma](https://img.shields.io/badge/Figma-05122A?style=flat&logo=figma&logoColor=F24E1E)&nbsp;
-![WordPress](https://img.shields.io/badge/WordPress-05122A?style=flat&logo=WordPress&logoColor=21759B)&nbsp;
-![Blender](https://img.shields.io/badge/Blender-05122A?style=flat&logo=blender&logoColor=F5792A)&nbsp;
-![Adobe Lightroom](https://img.shields.io/badge/Adobe%20Lightroom-05122A?style=flat&logo=Adobe%20Lightroom&logoColor=31A8FF)&nbsp;
-![Adobe Photoshop](https://img.shields.io/badge/Adobe%20Photoshop-05122A?style=flat&logo=Adobe%20Photoshop&logoColor=31A8FF)&nbsp;
-![Adobe Premiere Pro](https://img.shields.io/badge/Adobe%20Premiere%20Pro-05122A?style=flat&logo=Adobe%20Premiere%20Pro&logoColor=9999FF)&nbsp;
-![Adobe Illustrator](https://img.shields.io/badge/Adobe%20Illustrator-05122A?style=flat&logo=Adobe%20Illustrator&logoColor=FF9A00)&nbsp;
-![Adobe After Effects](https://img.shields.io/badge/Adobe%20After%20Effects-05122A?style=flat&logo=Adobe%20After%20Effects&logoColor=9999FF)&nbsp;
-![DaVinci Resolve](https://img.shields.io/badge/DaVinci%20Resolve-05122A?style=flat&logo=daVinciResolve&logoColor=FF9A00)&nbsp;
-
-
-<img align="left" width="300" height="300"  src="https://user-images.githubusercontent.com/70943732/209910678-c3376f81-c6cf-46d2-b5a5-803aa3b9dfed.png">
 
 <p align="center">
-
-[![GitHub](https://img.shields.io/badge/-GitHub-000?style=flat&logo=github&logoColor=white)](https://github.com/tenzaicbt)
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yohankoshala)
-[![Discord](https://img.shields.io/badge/-Discord-7289DA?style=flat&logo=discord&logoColor=white)](https://discord.com/users/572448715663474699)
-[![GitBook Profile](https://img.shields.io/badge/GitBook-LordeFX-orange)](https://lordefx.gitbook.io/lordefx/)
-[![GitBook Profile](https://img.shields.io/badge/GitBook-Yohan%20Koshala-blue)](https://yohan-koshala.gitbook.io/yohan-koshala/)
-
-
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About YOHAN: building SentinelDesk: endpoint monitoring for Windows fleets; learning firewall management &amp; network security at NWSDB; shipped ishanceylontours: a brand site for a Sri Lankan tour guide; initial commit: started building in public" src="profile/cards/about-dark.svg" width="100%"></picture>
 </p>
 
----
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Stack: C#, TypeScript, JavaScript, React, Node.js, PHP, Laravel, Lua, MySQL, HTML5, CSS, Git, Kali Linux, Wireshark, Figma, After Effects" src="profile/cards/stack-dark.svg" width="100%"></picture>
+</p>
 
-<samp>
-I,m <b>cybersecurity and network technology</b> <img src="https://media.giphy.com/media/TEnXkcsHrP4YedChhA/giphy.gif" width="35"> Student based in Colombo, Sri Lanka. With a strong passion for cybersecurity, ethical hacking, and network engineering, I,m currently gaining practical experience as an intern at NWSDB Sri Lanka, where he focuses on cybersecurity and firewall management. Alongside his technical skills, Yohan is also proficient in design and video editing, using tools like Adobe After Effects, Photoshop, and Premiere Pro.
-</samp>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub stats: 60 commits, 1 PRs, 3 issues, 47 stars, 14 repos" src="profile/cards/stats-dark.svg" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Languages: Python 84%, PHP 4%, C# 4%, JavaScript 4%, HTML 3%, Other 1%" src="profile/cards/languages-dark.svg" width="49%"></picture>
+</p>
 
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif">
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="62 contributions in the last year. Current streak 0 days, longest streak 2 days." src="profile/cards/streak-dark.svg" width="100%"></picture>
+</p>
 
-![Valorant](https://img.shields.io/badge/Valorant-05122A?style=flat&logo=valorant&logoColor=E63B2E)&nbsp;
-![Forza Horizon 5](https://img.shields.io/badge/Forza%20Horizon%205-05122A?style=flat&logo=forza&logoColor=00A3E0)&nbsp;
-![COD Warzone 3](https://img.shields.io/badge/COD%20Warzone%203-05122A?style=flat&logo=call-of-duty&logoColor=1F1F1F)&nbsp;
-![Battlefield V](https://img.shields.io/badge/Battlefield%20V-05122A?style=flat&logo=battlefield&logoColor=0071A0)&nbsp;
-![GTA RP](https://img.shields.io/badge/GTA%20RP-05122A?style=flat&logo=grand-theft-auto&logoColor=3D3D3D)&nbsp;
-![FiveM](https://img.shields.io/badge/FiveM-05122A?style=flat&logo=fivem&logoColor=FFFFFF)&nbsp;
-![Rockstar](https://img.shields.io/badge/Rockstar-05122A?style=flat&logo=rockstar-games&logoColor=FF0000)&nbsp;
-![Riot](https://img.shields.io/badge/Riot-05122A?style=flat&logo=riot-games&logoColor=ED1C24)&nbsp;
-![Discord](https://img.shields.io/badge/Discord-05122A?style=flat&logo=discord&logoColor=7289DA)&nbsp;
-![TeamSpeak](https://img.shields.io/badge/TeamSpeak-05122A?style=flat&logo=teamspeak&logoColor=3E8CFF)&nbsp;
-![Steam](https://img.shields.io/badge/Steam-05122A?style=flat&logo=steam&logoColor=000000)&nbsp;
-![Epic Games](https://img.shields.io/badge/Epic%20Games-05122A?style=flat&logo=epic-games&logoColor=313131)&nbsp;
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img alt="Projects" src="profile/cards/projects-dark.svg" width="100%"></picture>
+</p>
 
-[![Discord Presence](https://lanyard.cnrad.dev/api/572448715663474699?theme=dark&borderRadius=20&idleMessage=Probably%20offline%20👻)](https://discord.com/users/572448715663474699)
+<p align="center">
+  <a href="https://github.com/tenzaicbt/SentinelDesk"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img alt="SentinelDesk: Endpoint monitoring for Windows fleets: a tray agent on every PC and a real-time web console." src="profile/cards/project-1-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/tenzaicbt/ishanceylontours"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img alt="ishanceylontours: Brand website for a licensed Sri Lankan national tour guide, with private tours across the island." src="profile/cards/project-2-dark.svg" width="49%"></picture></a>
+</p>
 
- ``` tenzaicbt/README.md at main · tenzaicbt/tenzaicbt``` 
- <div>
-🔴🟡🟢
+<p align="center">
+  <a href="https://github.com/tenzaicbt/TenderPortal"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img alt="TenderPortal: A portal for publishing tenders and managing bids from suppliers." src="profile/cards/project-3-dark.svg" width="49%"></picture></a>
+  <a href="https://github.com/tenzaicbt/lordefx-bot"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img alt="lordefx-bot: A Discord bot for the LordeFX community." src="profile/cards/project-4-dark.svg" width="49%"></picture></a>
+</p>
 
-<br>
+<p align="center">
+  <a href="https://github.com/tenzaicbt"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg"><img alt="GitHub" src="profile/cards/link-1-dark.svg" width="23%"></picture></a>
+  <a href="https://www.linkedin.com/in/yohankoshala"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg"><img alt="LinkedIn" src="profile/cards/link-2-dark.svg" width="23%"></picture></a>
+  <a href="https://discord.com/users/572448715663474699"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg"><img alt="Discord" src="profile/cards/link-3-dark.svg" width="23%"></picture></a>
+  <a href="https://lordefx.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg"><img alt="Website" src="profile/cards/link-4-dark.svg" width="23%"></picture></a>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg"><img alt="git push origin main: Everything up-to-date" src="profile/cards/footer-dark.svg" width="100%"></picture>
+</p>
+
