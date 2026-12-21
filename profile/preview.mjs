@@ -10,7 +10,10 @@ const PORT = Number(process.env.PORT ?? 4173);
 
 // Swap each <picture> for the plain image of one mode, so both columns can be shown at once.
 const forMode = (html, mode) =>
-  html.replace(/<picture>[\s\S]*?<img([^>]*)>\s*<\/picture>/g, (_, attrs) => `<img${attrs.replace(/-(light|dark)\.svg/, `-${mode}.svg`)}>`);
+  html.replace(/<picture>([\s\S]*?)<img([^>]*)>\s*<\/picture>/g, (_, sources, attrs) => {
+    const src = sources.match(new RegExp(`prefers-color-scheme: ${mode}\\)" srcset="([^"]+)"`))?.[1];
+    return `<img${src ? attrs.replace(/src="[^"]*"/, `src="${src}"`) : attrs}>`;
+  });
 
 async function page() {
   const readme = (await readFile(path.join(ROOT, 'README.md'), 'utf8')).replace(/<!--[\s\S]*?-->/g, '');

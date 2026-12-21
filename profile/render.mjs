@@ -767,15 +767,19 @@ cards.push(footer());
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 let bytes = 0;
+const files = {};
 for (const card of cards)
   for (const mode of MODES) {
     const svg = await card.render(mode);
     bytes += svg.length;
-    await writeFile(path.join(OUT, `${card.name}-${mode}.svg`), svg);
+    // the content hash in the name changes the image URL whenever the card changes, so no old cached copy is shown
+    const file = `${card.name}-${mode}-${createHash('sha1').update(svg).digest('hex').slice(0, 8)}.svg`;
+    files[`${card.name}-${mode}`] = file;
+    await writeFile(path.join(OUT, file), svg);
   }
 
 const pic = (name, alt, width) =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg"><img alt="${esc(alt)}" src="profile/cards/${name}-dark.svg" width="${width}"></picture>`;
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${files[name + '-dark']}"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${files[name + '-light']}"><img alt="${esc(alt)}" src="profile/cards/${files[name + '-dark']}" width="${width}"></picture>`;
 const byName = Object.fromEntries(cards.map((c) => [c.name, c]));
 const full = (n) => `<p align="center">\n  ${pic(n, byName[n].alt, '100%')}\n</p>`;
 const projectCards = cfg.projects.slice(0, 4).map((p, i) => `<a href="${esc(p.url)}">${pic(`project-${i + 1}`, byName[`project-${i + 1}`].alt, '49%')}</a>`);
